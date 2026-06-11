@@ -1,5 +1,5 @@
 import gradio as gr
-
+import os
 from weather import get_weather
 from chatbot import ask_ai
 
@@ -41,4 +41,7 @@ interface = gr.Interface(
     description="Weather Forecast + AI Assistant"
 )
 
-interface.launch()
+interface.launch(
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 7860))
+)
